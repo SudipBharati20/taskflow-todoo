@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Calendar Converter - Convert Dates Worldwide</title>
+    <meta name="description" content="Convert dates between different calendar systems including Gregorian, Nepali Bikram Sambat, Islamic Hijri, Persian, Hebrew, and more.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="icon">🌍</span>
+                    Global Calendar Converter
+                </h1>
+                <p class="hero-subtitle">
+                    Instantly convert dates between different calendar systems worldwide
+                </p>
+                <div class="hero-badges">
+                    <span class="badge">6+ Calendar Systems</span>
+                    <span class="badge">Free Forever</span>
+                    <span class="badge">No Registration</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Converter Card -->
+            <section class="card converter-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="icon-small">🔄</span>
+                        Convert Date
+                    </h2>
+                    <p class="card-subtitle">Select calendars and enter a date to convert</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- Source Calendar -->
+                    <div class="form-section">
+                        <label class="form-label" for="sourceCalendar">
+                            <span class="label-icon">📤</span>
+                            From Calendar
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="sourceCalendar" class="form-select">
+                                <option value="gregorian" data-flag="🇬🇧">Gregorian (Western)</option>
+                                <option value="nepali" data-flag="🇳🇵">Bikram Sambat (Nepal)</option>
+                                <option value="islamic" data-flag="☪️">Hijri (Islamic)</option>
+                                <option value="persian" data-flag="🇮🇷">Persian (Solar Hijri)</option>
+                                <option value="hebrew" data-flag="✡️">Hebrew (Jewish)</option>
+                                <option value="ethiopian" data-flag="🇪🇹">Ethiopian</option>
+                                <option value="chinese" data-flag="🇨🇳">Chinese Lunar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date Input -->
+                    <div class="form-section">
+                        <label class="form-label" for="dateInput">
+                            <span class="label-icon">📅</span>
+                            Enter Date
+                        </label>
+                        <div id="gregorianInputWrapper" class="date-input-wrapper">
+                            <input type="date" id="gregorianDate" class="form-input" />
+                        </div>
+                        <div id="customInputWrapper" class="date-input-wrapper hidden">
+                            <div class="date-grid">
+                                <input type="number" id="customYear" class="form-input" placeholder="Year" min="1900" max="2200">
+                                <input type="number" id="customMonth" class="form-input" placeholder="Month" min="1" max="12">
+                                <input type="number" id="customDay" class="form-input" placeholder="Day" min="1" max="31">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swap Button -->
+                    <div class="swap-container">
+                        <button class="swap-btn" id="swapBtn" aria-label="Swap calendars">
+                            <span class="swap-icon">⇅</span>
+                        </button>
+                    </div>
+
+                    <!-- Target Calendar -->
+                    <div class="form-section">
+                        <label class="form-label" for="targetCalendar">
+                            <span class="label-icon">📥</span>
+                            To Calendar
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="targetCalendar" class="form-select">
+                                <option value="gregorian" data-flag="🇬🇧">Gregorian (Western)</option>
+                                <option value="nepali" data-flag="🇳🇵" selected>Bikram Sambat (Nepal)</option>
+                                <option value="islamic" data-flag="☪️">Hijri (Islamic)</option>
+                                <option value="persian" data-flag="🇮🇷">Persian (Solar Hijri)</option>
+                                <option value="hebrew" data-flag="✡️">Hebrew (Jewish)</option>
+                                <option value="ethiopian" data-flag="🇪🇹">Ethiopian</option>
+                                <option value="chinese" data-flag="🇨🇳">Chinese Lunar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <button class="convert-btn" id="convertBtn">
+                        <span class="btn-icon">✨</span>
+                        Convert Date
+                    </button>
+
+                    <!-- Result Display -->
+                    <div class="result-container hidden" id="resultContainer">
+                        <div class="result-header">
+                            <span class="result-icon">✓</span>
+                            Conversion Result
+                        </div>
+                        <div class="result-content">
+                            <div class="result-date" id="resultDate"></div>
+                            <div class="result-details" id="resultDetails"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Dates Card -->
+            <section class="card today-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="icon-small">🌐</span>
+                        Today Around the World
+                    </h2>
+                    <p class="card-subtitle">Current date in different calendar systems</p>
+                </div>
+
+                <div class="card-body">
+                    <div class="today-grid" id="todayGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Section -->
+        <section class="card history-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="icon-small">📜</span>
+                    Recent Conversions
+                </h2>
+                <button class="clear-history-btn" id="clearHistoryBtn">Clear All</button>
+            </div>
+            <div class="card-body">
+                <div class="history-container" id="historyContainer">
+                    <div class="empty-state">
+                        <span class="empty-icon">🔍</span>
+                        <p>No conversions yet. Try converting a date above!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <span class="heart">❤️</span> for students and travelers worldwide</p>
+            <p class="footer-note">All conversions are approximate and may vary slightly from official calendars</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
